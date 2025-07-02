@@ -10,8 +10,8 @@ class MeteoService:
     def __init__(self, api_key: str):
         self.api_key = api_key
         self.base_url = "http://api.weatherapi.com/v1/current.json"
-        self.codes_presentiel = [1000, 1003]  # Beau temps
-        self.codes_visio = [1063, 1180, 1183, 1186, 1189, 1192, 1195, 1198, 1201, 1240, 1243, 1246, 1066, 1114, 1210, 1213, 1216, 1219, 1222, 1225, 1237, 1249, 1252, 1255, 1258, 1261, 1264, 1087, 1273, 1276, 1279, 1282, 1150, 1153, 1168, 1171]
+        self.codes_presentiel = [1000, 1003, 1006, 1009]
+        self.codes_visio = [1030, 1063, 1180, 1183, 1186, 1189, 1192, 1195, 1198, 1201, 1240, 1243, 1246, 1066, 1114, 1210, 1213, 1216, 1219, 1222, 1225, 1237, 1249, 1252, 1255, 1258, 1261, 1264, 1087, 1273, 1276, 1279, 1282, 1150, 1153, 1168, 1171]
     
     def obtenir_meteo(self, ville: str) -> Dict[str, Any]:
         # Récupère la météo via WeatherAPI
@@ -111,8 +111,12 @@ class MeteoService:
         return resultat_ville
 
 
-def sauvegarder_decisions(decisions: List[Dict[str, Any]], dossier_export: str = ".") -> str:
+def sauvegarder_decisions(decisions: List[Dict[str, Any]], dossier_export: str = "logs") -> str:
     # Sauvegarde les décisions dans un fichier JSON
+    # Créer le dossier logs s'il n'existe pas
+    if not os.path.exists(dossier_export):
+        os.makedirs(dossier_export)
+    
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     nom_fichier = f"decisions_{timestamp}.json"
     chemin_fichier = os.path.join(dossier_export, nom_fichier)
@@ -159,8 +163,12 @@ def sauvegarder_decisions(decisions: List[Dict[str, Any]], dossier_export: str =
         raise
 
 
-def generer_rapport_textuel(decisions: List[Dict[str, Any]], dossier_export: str = ".") -> str:
+def generer_rapport_textuel(decisions: List[Dict[str, Any]], dossier_export: str = "reports") -> str:
     # Génère un rapport textuel des statistiques
+    # Créer le dossier reports s'il n'existe pas
+    if not os.path.exists(dossier_export):
+        os.makedirs(dossier_export)
+    
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     nom_fichier = f"report_{timestamp}.txt"
     chemin_fichier = os.path.join(dossier_export, nom_fichier)
