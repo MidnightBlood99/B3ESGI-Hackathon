@@ -71,13 +71,6 @@ Exemples d'utilisation:
         help='Lance automatiquement le traitement météo pour toutes les villes'
     )
     
-    parser.add_argument(
-        '--csv',
-        type=str,
-        default=None,
-        help='Chemin vers le fichier CSV des étudiants (optionnel)'
-    )
-    
     return parser
 
 
@@ -258,10 +251,6 @@ def main():
     
     # Charger la configuration
     api_key, csv_path = charger_configuration()
-    
-    # Override du chemin CSV si spécifié en CLI
-    if args.csv:
-        csv_path = args.csv
     
     if not api_key:
         return 1
