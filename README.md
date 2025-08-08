@@ -125,5 +125,5 @@ Statistiques complètes par ville avec température et mode de cours
 
 ---
 
-*Développé pour le Campus Eductive - Hackathon DevOps 2025*  
-*Powered by WeatherAPI.com*
+*Développé dans le cadre d'un projet étudiant*  
+
